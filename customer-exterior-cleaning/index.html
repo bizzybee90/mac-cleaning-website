@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/styles.css?v=21">
+<link rel="stylesheet" href="../css/styles.css?v=22">
 </head>
 
 <body class="page-customer-exterior">
@@ -30,24 +30,12 @@
     <a href="/" aria-label="MAC Cleaning home" class="nav-logo">
       <img src="../assets/mac-logo-compact.png" alt="MAC Cleaning" class="nav-logo-img" width="106" height="80">
     </a>
-    <div class="nav-links">
-      <a href="#quote">Customer quote</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="tel:01582858588">Call Michael</a>
-    </div>
     <div class="nav-right">
       <a href="tel:01582858588" class="nav-phone">01582 858 588</a>
       <a href="#quote" class="btn btn-primary btn-sm">Get customer price</a>
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#quote">Customer quote</a>
-  <a href="#how-it-works">How it works</a>
-  <a href="tel:01582858588">01582 858 588</a>
-  <a href="#quote" class="btn btn-primary" style="text-align:center;">Get customer price</a>
-</div>
 <div class="nav-spacer"></div>
 
 <main>
@@ -56,11 +44,11 @@
       <div class="customer-exterior-copy reveal">
         <div class="tag"><span class="tag-dot"></span> Existing customers only</div>
         <h1>Customer Exterior Cleaning Quote</h1>
-        <p class="customer-exterior-lede">As an existing MAC Cleaning customer, you can save 25% when you book gutter clearing and fascia/soffit cleaning together.</p>
+        <p class="customer-exterior-lede">As an existing MAC Cleaning customer, you can save 20% on annual exterior cleans or 25% when they&apos;re booked every 6 months.</p>
         <div class="customer-exterior-highlight glass">
-          <span class="customer-exterior-save">Save 25%</span>
+          <span class="customer-exterior-save">Save 20-25%</span>
           <h2>Customer-only exterior cleaning</h2>
-          <p>First clean paid upfront. Optional monthly plan available for future annual or 6-monthly cleans.</p>
+          <p>First clean paid upfront. Optional monthly plan available for future recurring cleans, even if you only choose one service.</p>
         </div>
         <div class="customer-exterior-mini-grid">
           <div class="customer-exterior-mini-card">
@@ -68,8 +56,8 @@
             <span>The monthly plan never replaces paying for this year&apos;s clean.</span>
           </div>
           <div class="customer-exterior-mini-card">
-            <strong>Annual Exterior Care Plan</strong>
-            <span>After this clean, you can spread future scheduled gutter + fascia cleans monthly.</span>
+            <strong>Monthly option</strong>
+            <span>After this clean, spread future scheduled exterior cleans monthly.</span>
           </div>
         </div>
       </div>
@@ -136,15 +124,15 @@
           <legend>Services</legend>
           <div class="customer-exterior-bundle-card is-active" id="bundlePreset">
             <div class="customer-exterior-bundle-copy">
-              <span class="customer-exterior-save">Recommended · save 25%</span>
-              <strong>Annual Gutter + Fascia Bundle</strong>
-              <span id="bundleScheduleHint">Our recommended once-a-year exterior maintenance clean.</span>
+              <span class="customer-exterior-save">Popular option</span>
+              <strong>Gutter + Fascia maintenance clean</strong>
+              <span id="bundleScheduleHint">Annual saves 20%. Every 6 months saves 25% and suits homes that block up faster.</span>
             </div>
             <div class="customer-exterior-schedule-toggle" role="radiogroup" aria-label="Bundle schedule">
               <label><input type="radio" name="bundle_schedule" value="annual" checked> <span>Annual</span></label>
               <label><input type="radio" name="bundle_schedule" value="six_monthly"> <span>Every 6 months</span></label>
             </div>
-            <p class="customer-exterior-bundle-message" id="bundleSavingsMessage">You&apos;re saving 25% with the customer bundle.</p>
+            <p class="customer-exterior-bundle-message" id="bundleSavingsMessage">Annual schedule selected: 20% saving on gutter + fascia.</p>
           </div>
 
           <div class="customer-exterior-service-list">
@@ -209,8 +197,8 @@
             <label class="customer-exterior-plan-card" id="carePlanCard">
               <input type="radio" name="booking_option" value="annual_plan">
               <span>
-                <strong>Book this year&apos;s clean + join the Annual Exterior Care Plan</strong>
-                <small>Pay for this clean upfront, then spread future gutter + fascia cleans across 12 monthly payments.</small>
+                <strong>Book this year&apos;s clean + add the monthly care option</strong>
+                <small>Pay for this clean upfront, then spread future recurring exterior cleans across 12 monthly payments.</small>
               </span>
             </label>
           </div>
@@ -234,22 +222,8 @@
     </div>
   </section>
 
-  <section class="customer-exterior-explainer" id="how-it-works">
-    <div class="wrap customer-exterior-explainer-grid">
-      <div>
-        <div class="tag">How it works</div>
-        <h2>Simple this year. Easier next year.</h2>
-        <p>Choose the services you want, request the booking, and we&apos;ll confirm before any work is carried out. If you choose the Annual Exterior Care Plan, it only applies after this year&apos;s clean has been paid for and completed.</p>
-      </div>
-      <div class="customer-exterior-steps">
-        <div><strong>01</strong><span>Get your customer price</span></div>
-        <div><strong>02</strong><span>Pay upfront for this clean once confirmed</span></div>
-        <div><strong>03</strong><span>Optionally spread next year&apos;s annual gutter + fascia clean monthly</span></div>
-      </div>
-    </div>
-  </section>
 </main>
 
-<script src="../js/customer-exterior.js?v=2"></script>
+<script src="../js/customer-exterior.js?v=3"></script>
 </body>
 </html>

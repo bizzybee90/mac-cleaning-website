@@ -1401,7 +1401,7 @@ section { padding: var(--section-py) 0; }
   -webkit-backdrop-filter: blur(18px);
 }
 .page-customer-exterior .nav-inner {
-  max-width: var(--max-w);
+  max-width: 820px;
 }
 .page-customer-exterior .nav-spacer {
   display: none;
@@ -2000,6 +2000,23 @@ section { padding: var(--section-py) 0; }
 }
 
 @media (max-width: 720px) {
+  .page-customer-exterior .nav {
+    padding: 0.55rem 0.6rem;
+  }
+  .page-customer-exterior .nav-inner {
+    height: 48px;
+    padding: 0 0.4rem 0 0.8rem;
+  }
+  .page-customer-exterior .nav-right {
+    display: flex !important;
+  }
+  .page-customer-exterior .nav-phone {
+    display: none;
+  }
+  .page-customer-exterior .nav-right .btn {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.78rem;
+  }
   .customer-exterior-hero {
     padding: 1rem 0 3rem;
   }
