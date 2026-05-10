@@ -11,6 +11,20 @@
 | `signup-confirmation.html` | You're in, {{name}} — here's what happens next | After card/DD registration |
 | `partial-recovery.html` | Your window cleaning quote for {{postcode}} — still waiting for you | 1 hour after partial lead |
 
+## Resend-Ready Customer Exterior Campaign
+
+These files live in `email-templates/resend-ready/` and are designed for Resend import/use rather than n8n paste-in nodes.
+
+| Slug | File | Subject Line |
+|------|------|--------------|
+| `customer-exterior-main-offer` | `customer-exterior-main-offer.html` | Customer-only offer: 25% off your annual exterior clean |
+| `customer-exterior-previous-service` | `customer-exterior-previous-service.html` | Your annual exterior clean — now easier to keep on top of |
+| `customer-exterior-plan-repeat` | `customer-exterior-plan-repeat.html` | Would you like us to keep this booked in yearly? |
+| `customer-exterior-post-clean-plan` | `customer-exterior-post-clean-plan.html` | Would you like us to keep this booked in for next year? |
+| `customer-exterior-reminder` | `customer-exterior-reminder.html` | Just a reminder — customer exterior cleaning offer |
+
+See `customer-exterior-campaign.md` for segments, variables, and suggested send order.
+
 ## Template Variables
 
 All templates use `{{variable}}` syntax. Replace these in n8n using expressions.
