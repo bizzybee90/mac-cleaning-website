@@ -55,7 +55,8 @@
     quarterly: 'Quarterly'
   };
 
-  const PLAN_NOTE = 'First clean paid upfront. Monthly plan covers next year\'s annual gutter + fascia clean.';
+  const PLAN_NOTE = 'First clean paid upfront. Optional monthly plan covers future scheduled gutter + fascia cleans.';
+  const BUNDLE_FREQUENCIES = ['annual', 'six_monthly'];
 
   function money(value) {
     const number = Number(value) || 0;
@@ -87,11 +88,10 @@
   }
 
   function getDiscountRate(serviceKey, frequency, selected) {
-    const hasAnnualBundle = selected.gutter?.frequency === 'annual'
-      && selected.fascia?.frequency === 'annual';
+    const bundleSchedule = getBundleSchedule(selected);
 
-    if ((serviceKey === 'gutter' || serviceKey === 'fascia') && frequency === 'annual') {
-      return hasAnnualBundle ? 0.25 : 0.20;
+    if ((serviceKey === 'gutter' || serviceKey === 'fascia') && BUNDLE_FREQUENCIES.includes(frequency)) {
+      return bundleSchedule === frequency ? 0.25 : 0.20;
     }
 
     if (serviceKey === 'conservatory_roof') {
@@ -101,6 +101,28 @@
     }
 
     return 0;
+  }
+
+  function getBundleSchedule(selected) {
+    const gutterFrequency = selected.gutter?.frequency;
+    const fasciaFrequency = selected.fascia?.frequency;
+    if (!gutterFrequency || !fasciaFrequency) return null;
+    if (gutterFrequency !== fasciaFrequency) return null;
+    return BUNDLE_FREQUENCIES.includes(gutterFrequency) ? gutterFrequency : null;
+  }
+
+  function getScheduleMultiplier(schedule) {
+    return schedule === 'six_monthly' ? 2 : 1;
+  }
+
+  function getPlanNote(schedule) {
+    if (schedule === 'annual') {
+      return 'First clean paid upfront. Monthly plan covers next year\'s annual gutter + fascia clean.';
+    }
+    if (schedule === 'six_monthly') {
+      return 'First clean paid upfront. Monthly plan covers two future gutter + fascia cleans per year.';
+    }
+    return PLAN_NOTE;
   }
 
   function getSelectedServices(input) {
@@ -154,21 +176,29 @@
     });
 
     const upfrontTotal = roundPence(lineItems.reduce((sum, item) => sum + (item.discounted_price || 0), 0));
-    const planEligible = selected.gutter?.frequency === 'annual'
-      && selected.fascia?.frequency === 'annual'
-      && !hasManualPrice;
+    const bundleSchedule = getBundleSchedule(selected);
+    const gutterFasciaSelected = Boolean(selected.gutter && selected.fascia);
+    const gutterFasciaMixedSchedule = gutterFasciaSelected && !bundleSchedule;
+    const planEligible = Boolean(bundleSchedule) && !hasManualPrice;
     const bundleItems = lineItems.filter((item) => ['gutter', 'fascia'].includes(item.service_key));
-    const annualBundleTotal = roundPence(bundleItems.reduce((sum, item) => sum + (item.discounted_price || 0), 0));
-    const monthlyPrice = planEligible ? roundPence(annualBundleTotal / 12) : null;
+    const bundleCleanTotal = roundPence(bundleItems.reduce((sum, item) => sum + (item.discounted_price || 0), 0));
+    const annualisedPlanTotal = planEligible ? roundPence(bundleCleanTotal * getScheduleMultiplier(bundleSchedule)) : null;
+    const monthlyPrice = planEligible ? roundPence(annualisedPlanTotal / 12) : null;
 
     return {
       lineItems,
       selected_service_count: lineItems.length,
       upfront_total: upfrontTotal,
       plan_eligible: planEligible,
+      bundle_schedule: bundleSchedule,
+      bundle_frequency_label: bundleSchedule ? FREQUENCY_LABELS[bundleSchedule] : '',
+      bundle_clean_total: bundleCleanTotal,
+      annualised_plan_total: annualisedPlanTotal,
       monthly_price: monthlyPrice,
+      gutter_fascia_bundle_selected: gutterFasciaSelected,
+      gutter_fascia_mixed_schedule: gutterFasciaMixedSchedule,
       manual_price_required: hasManualPrice,
-      plan_note: PLAN_NOTE
+      plan_note: getPlanNote(bundleSchedule)
     };
   }
 
@@ -213,6 +243,7 @@
         fascia: String(data.get('frequency_fascia') || 'annual'),
         conservatory_roof: String(data.get('frequency_conservatory_roof') || 'single')
       },
+      bundle_schedule: String(data.get('bundle_schedule') || 'annual'),
       booking_option: String(data.get('booking_option') || 'this_year_only'),
       notes: String(data.get('notes') || '').trim()
     };
@@ -272,6 +303,9 @@
       price_per_clean: quote.upfront_total,
       monthly_plan_interested: monthlyPlanInterested,
       monthly_price: monthlyPlanInterested ? quote.monthly_price : null,
+      bundle_schedule: quote.bundle_schedule || '',
+      bundle_frequency_label: quote.bundle_frequency_label || '',
+      annualised_plan_total: quote.annualised_plan_total,
       manual_price_required: quote.manual_price_required,
       notes: input.notes,
       extras: {
@@ -280,7 +314,10 @@
         customer_ref: input.customer_ref,
         annual_exterior_care_plan_interested: monthlyPlanInterested,
         monthly_price: monthlyPlanInterested ? quote.monthly_price : null,
-        plan_note: PLAN_NOTE,
+        bundle_schedule: quote.bundle_schedule || '',
+        bundle_frequency_label: quote.bundle_frequency_label || '',
+        annualised_plan_total: quote.annualised_plan_total,
+        plan_note: quote.plan_note,
         selected_services: quote.lineItems,
         upfront_total: quote.upfront_total,
         notes: input.notes,
@@ -300,7 +337,7 @@
     }
 
     const saving = item.discount_percent
-      ? `<small>${item.discount_percent}% customer saving · ${money(item.discount_amount)} off</small>`
+      ? `<small>${item.frequency_label} · ${item.discount_percent}% saving · ${money(item.discount_amount)} off</small>`
       : `<small>${item.frequency_label}</small>`;
 
     const price = item.discount_amount > 0
@@ -309,7 +346,7 @@
 
     return `
       <div class="customer-exterior-summary-row">
-        <span>${item.service}<small>${item.frequency_label}</small>${saving}</span>
+        <span>${item.service}${saving}</span>
         <span>${price}</span>
       </div>`;
   }
@@ -320,13 +357,27 @@
       return;
     }
 
+    const bundleMessage = quote.bundle_schedule
+      ? `<p class="customer-exterior-bundle-note">You&apos;re saving 25% with the customer bundle.</p>`
+      : quote.gutter_fascia_mixed_schedule
+        ? '<p class="customer-exterior-bundle-note">Choose the same schedule for gutter + fascia to unlock the 25% bundle saving.</p>'
+        : '';
+
+    const sixMonthlyMessage = quote.bundle_schedule === 'six_monthly'
+      ? '<p class="customer-exterior-footnote">Every 6 months is best for homes with trees nearby, heavy moss, or gutters that block regularly.</p>'
+      : '';
+
     const planHtml = quote.plan_eligible
-      ? `<div class="customer-exterior-monthly"><span>Annual Exterior Care Plan</span><strong>${money(quote.monthly_price)}/month</strong>First clean paid upfront. Monthly plan covers next year&apos;s annual gutter + fascia clean.</div>`
+      ? `<div class="customer-exterior-monthly"><span>Optional monthly plan for future cleans</span><strong>${money(quote.monthly_price)}/month</strong>${quote.plan_note}</div>`
       : '';
 
     const manualHtml = quote.manual_price_required
       ? '<p class="customer-exterior-footnote">One of these selections needs manual confirmation because there is no exact exterior-service price band for that property combination.</p>'
       : '';
+
+    const footnoteHtml = quote.plan_eligible
+      ? ''
+      : `<p class="customer-exterior-footnote">${quote.plan_note}</p>`;
 
     summaryBody.innerHTML = `
       <div class="customer-exterior-total">
@@ -336,9 +387,11 @@
       <div class="customer-exterior-summary-list">
         ${quote.lineItems.map(formatServiceRow).join('')}
       </div>
+      ${bundleMessage}
       ${planHtml}
       ${manualHtml}
-      <p class="customer-exterior-footnote">${PLAN_NOTE}</p>`;
+      ${sixMonthlyMessage}
+      ${footnoteHtml}`;
   }
 
   function renderSuccess(form, summaryBody, input, quote) {
@@ -349,7 +402,7 @@
       </div>`;
 
     const monthlyHtml = input.booking_option === 'annual_plan' && quote.plan_eligible
-      ? `<div class="customer-exterior-monthly"><span>Annual Exterior Care Plan selected</span><strong>${money(quote.monthly_price)}/month</strong>This covers next year&apos;s annual gutter + fascia clean.</div>`
+      ? `<div class="customer-exterior-monthly"><span>Optional monthly plan selected</span><strong>${money(quote.monthly_price)}/month</strong>${quote.plan_note}</div>`
       : '';
 
     summaryBody.innerHTML = `
@@ -360,6 +413,11 @@
       <div class="customer-exterior-summary-list">${quote.lineItems.map(formatServiceRow).join('')}</div>
       ${monthlyHtml}
       <p class="customer-exterior-footnote">We&apos;ll confirm your booking before any work is carried out.</p>`;
+  }
+
+  function setCtaState(calculateButton, submitButton, calculated) {
+    if (calculateButton) calculateButton.hidden = calculated;
+    if (submitButton) submitButton.hidden = !calculated;
   }
 
   function setError(errorEl, message) {
@@ -384,6 +442,36 @@
     buildChoices.hidden = propertyType !== 'house';
   }
 
+  function syncBundleSchedule(form, quote) {
+    const schedule = quote.bundle_schedule;
+    const radios = form.querySelectorAll('input[name="bundle_schedule"]');
+    radios.forEach((radio) => {
+      radio.checked = Boolean(schedule && radio.value === schedule);
+    });
+  }
+
+  function updateBundleMessage(form, quote) {
+    const card = root.document.getElementById('bundlePreset');
+    const message = root.document.getElementById('bundleSavingsMessage');
+    const hint = root.document.getElementById('bundleScheduleHint');
+    if (!card || !message || !hint) return;
+
+    card.classList.toggle('is-active', Boolean(quote.bundle_schedule));
+    card.classList.toggle('is-mixed', Boolean(quote.gutter_fascia_mixed_schedule));
+
+    if (quote.bundle_schedule) {
+      message.textContent = 'You\'re saving 25% with the customer bundle.';
+    } else if (quote.gutter_fascia_mixed_schedule) {
+      message.textContent = 'Choose Annual or Every 6 months for both gutter + fascia to unlock the 25% bundle saving.';
+    } else {
+      message.textContent = 'Select gutter + fascia together on the same schedule to save 25%.';
+    }
+
+    hint.textContent = quote.bundle_schedule === 'six_monthly'
+      ? 'Best for homes with trees nearby, heavy moss, or gutters that block regularly.'
+      : 'Our recommended once-a-year exterior maintenance clean.';
+  }
+
   function updatePlanEligibility(form, quote) {
     const card = root.document.getElementById('carePlanCard');
     const note = root.document.getElementById('planEligibilityNote');
@@ -400,9 +488,26 @@
       const thisYearInput = form.querySelector('input[name="booking_option"][value="this_year_only"]');
       if (thisYearInput) thisYearInput.checked = true;
     }
+    const small = card.querySelector('small');
+    if (small) {
+      small.textContent = quote.bundle_schedule === 'six_monthly'
+        ? 'Pay for this clean upfront, then spread two future gutter + fascia cleans per year across 12 monthly payments.'
+        : 'Pay for this clean upfront, then spread next year\'s annual gutter + fascia clean over 12 monthly payments.';
+    }
+
     note.textContent = quote.plan_eligible
-      ? PLAN_NOTE
-      : 'The monthly Annual Exterior Care Plan is only available when annual gutter clearing and annual fascia/soffit cleaning are selected together.';
+      ? quote.plan_note
+      : 'The optional monthly plan is available when gutter clearing and fascia/soffit cleaning are selected together on the same Annual or Every 6 months schedule.';
+  }
+
+  function applyBundlePreset(form, schedule) {
+    const nextSchedule = BUNDLE_FREQUENCIES.includes(schedule) ? schedule : 'annual';
+    form.elements.service_gutter.checked = true;
+    form.elements.service_fascia.checked = true;
+    form.elements.frequency_gutter.value = nextSchedule;
+    form.elements.frequency_fascia.value = nextSchedule;
+    const scheduleInput = form.querySelector(`input[name="bundle_schedule"][value="${nextSchedule}"]`);
+    if (scheduleInput) scheduleInput.checked = true;
   }
 
   function applyUrlPrefill(form) {
@@ -472,29 +577,36 @@
       latestQuote = calculateQuote(latestInput);
       updateServiceCards(form);
       updateBuildVisibility(form);
+      syncBundleSchedule(form, latestQuote);
+      updateBundleMessage(form, latestQuote);
       updatePlanEligibility(form, latestQuote);
       renderSummary(summaryBody, latestInput, latestQuote);
       submitButton.disabled = false;
+      setCtaState(calculateButton, submitButton, calculated);
     }
 
-    bundlePreset?.addEventListener('click', () => {
-      form.elements.service_gutter.checked = true;
-      form.elements.service_fascia.checked = true;
-      form.elements.frequency_gutter.value = 'annual';
-      form.elements.frequency_fascia.value = 'annual';
+    bundlePreset?.addEventListener('click', (event) => {
+      if (event.target.closest('.customer-exterior-schedule-toggle')) return;
+      applyBundlePreset(form, form.elements.bundle_schedule?.value || latestQuote.bundle_schedule || 'annual');
+      calculated = false;
       refresh();
-      track('select_annual_exterior_plan', { source: SOURCE });
+      track('select_annual_exterior_plan', { source: SOURCE, bundle_schedule: latestQuote.bundle_schedule || 'annual' });
     });
 
     form.addEventListener('input', () => {
       setError(errorEl, '');
+      calculated = false;
       refresh();
     });
-    form.addEventListener('change', () => {
+    form.addEventListener('change', (event) => {
       setError(errorEl, '');
+      if (event.target?.name === 'bundle_schedule') {
+        applyBundlePreset(form, event.target.value);
+      }
+      calculated = false;
       refresh();
       if (readForm(form).booking_option === 'annual_plan') {
-        track('select_annual_exterior_plan', { source: SOURCE });
+        track('select_annual_exterior_plan', { source: SOURCE, bundle_schedule: latestQuote.bundle_schedule });
       }
     });
 
@@ -509,7 +621,8 @@
       track('calculate_customer_exterior_quote', {
         source: SOURCE,
         upfront_total: latestQuote.upfront_total,
-        monthly_price: latestQuote.monthly_price
+        monthly_price: latestQuote.monthly_price,
+        bundle_schedule: latestQuote.bundle_schedule
       });
     });
 
@@ -552,7 +665,8 @@
           source: SOURCE,
           upfront_total: latestQuote.upfront_total,
           monthly_plan_interested: payload.monthly_plan_interested,
-          monthly_price: payload.monthly_price
+          monthly_price: payload.monthly_price,
+          bundle_schedule: payload.bundle_schedule
         });
       } catch (error) {
         submitButton.disabled = false;

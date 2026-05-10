@@ -1387,11 +1387,25 @@ section { padding: var(--section-py) 0; }
 
 /* Customer exterior cleaning campaign page */
 .page-customer-exterior {
-  --max-w: 1360px;
+  --max-w: 1180px;
   background:
-    radial-gradient(circle at 12% 0%, rgba(184,134,11,0.15), transparent 34rem),
-    radial-gradient(circle at 88% 8%, rgba(28,36,52,0.10), transparent 30rem),
-    linear-gradient(180deg, #fff8f0 0%, #ffffff 44%, #f7f5ef 100%);
+    radial-gradient(circle at 10% 0%, rgba(184,134,11,0.10), transparent 26rem),
+    linear-gradient(180deg, #fff8f0 0%, #ffffff 58%, #f7f5ef 100%);
+}
+.page-customer-exterior .nav {
+  position: relative !important;
+  top: auto !important;
+  padding: 0.7rem 1rem;
+  background: rgba(255,248,240,0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.page-customer-exterior .nav-inner {
+  max-width: var(--max-w);
+}
+.page-customer-exterior .nav-spacer {
+  display: none;
+  height: 0;
 }
 .page-customer-exterior .reveal {
   opacity: 1;
@@ -1399,57 +1413,62 @@ section { padding: var(--section-py) 0; }
 }
 .customer-exterior-hero {
   position: relative;
-  overflow: hidden;
-  padding: clamp(2rem, 4vw, 4rem) 0 5rem;
+  padding: clamp(1.2rem, 3vw, 2.4rem) 0 4rem;
 }
 .customer-exterior-hero::before {
-  content: '';
-  position: absolute;
-  inset: 1.5rem max(1rem, calc((100vw - var(--max-w)) / 2)) auto;
-  height: 18rem;
-  border-radius: 2rem;
-  background:
-    linear-gradient(135deg, rgba(255,255,255,0.86), rgba(255,248,240,0.18)),
-    radial-gradient(circle at 18% 35%, rgba(184,134,11,0.18), transparent 18rem),
-    radial-gradient(circle at 86% 18%, rgba(28,36,52,0.10), transparent 18rem);
-  border: 1px solid rgba(255,255,255,0.78);
-  box-shadow: 0 24px 80px rgba(28,36,52,0.07);
-  pointer-events: none;
+  display: none;
 }
 .customer-exterior-layout {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 1.35rem;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 21rem);
+  gap: 1.2rem;
   align-items: start;
 }
 .customer-exterior-copy {
-  position: sticky;
-  top: calc(var(--nav-h) + 1rem);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  position: relative;
+  top: auto;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.85fr);
+  gap: 0.9rem 1.25rem;
+  align-items: start;
+  padding: clamp(1rem, 2.3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,0.72);
+  box-shadow: var(--shadow-sm);
 }
 .customer-exterior-copy h1 {
-  font-size: clamp(2.3rem, 5.2vw, 4.8rem);
-  line-height: 0.94;
-  margin: 0.35rem 0 0;
+  grid-column: 1;
+  max-width: 38rem;
+  font-size: clamp(2rem, 3.5vw, 2.9rem);
+  line-height: 1.04;
+  margin: 0;
+}
+.customer-exterior-copy .tag {
+  grid-column: 1;
 }
 .customer-exterior-lede {
+  grid-column: 1;
   font-size: 1.04rem;
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--ink);
 }
 .customer-exterior-highlight {
+  grid-column: 2;
+  grid-row: 1 / span 3;
   padding: 1.3rem;
-  border-radius: var(--radius-lg);
-  background: rgba(255,255,255,0.76);
+  border-radius: var(--radius-md);
+  background: var(--white);
   border: 1px solid rgba(184,134,11,0.16);
-  box-shadow: 0 18px 50px rgba(28,36,52,0.06);
+  box-shadow: none;
 }
 .customer-exterior-highlight h2 {
-  font-size: 1.45rem;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
   margin: 0.45rem 0;
 }
 .customer-exterior-save {
@@ -1465,6 +1484,7 @@ section { padding: var(--section-py) 0; }
   text-transform: uppercase;
 }
 .customer-exterior-mini-grid {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
@@ -1491,9 +1511,12 @@ section { padding: var(--section-py) 0; }
 .customer-exterior-form,
 .customer-exterior-summary {
   padding: clamp(1rem, 2.5vw, 1.5rem);
-  box-shadow: 0 20px 70px rgba(28,36,52,0.08), inset 0 1px 0 rgba(255,255,255,0.75);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
 }
 .customer-exterior-form {
+  grid-column: 1;
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
@@ -1505,7 +1528,9 @@ section { padding: var(--section-py) 0; }
   align-items: flex-start;
 }
 .customer-exterior-form-head h2 {
-  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-family: var(--font-body);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  letter-spacing: -0.02em;
   margin-top: 0.15rem;
 }
 .customer-exterior-step,
@@ -1538,7 +1563,7 @@ section { padding: var(--section-py) 0; }
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   padding: 1rem;
-  background: rgba(255,255,255,0.58);
+  background: #fffdf9;
 }
 .customer-exterior-section legend {
   padding: 0 0.35rem;
@@ -1626,7 +1651,7 @@ section { padding: var(--section-py) 0; }
 }
 .customer-exterior-bundle-card {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.75rem;
   width: 100%;
   padding: 1rem;
   text-align: left;
@@ -1634,14 +1659,72 @@ section { padding: var(--section-py) 0; }
   border-radius: var(--radius-md);
   background: linear-gradient(135deg, rgba(184,134,11,0.13), rgba(255,255,255,0.86));
 }
-.customer-exterior-bundle-card strong {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.1;
+.customer-exterior-bundle-card.is-active {
+  border-color: rgba(29,139,81,0.34);
+  background: linear-gradient(135deg, rgba(29,139,81,0.08), rgba(255,255,255,0.94));
 }
-.customer-exterior-bundle-card > span:last-child {
+.customer-exterior-bundle-card.is-mixed {
+  border-color: rgba(184,134,11,0.34);
+  background: linear-gradient(135deg, rgba(184,134,11,0.10), rgba(255,255,255,0.96));
+}
+.customer-exterior-bundle-copy {
+  display: grid;
+  gap: 0.35rem;
+}
+.customer-exterior-bundle-card strong {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.customer-exterior-bundle-copy > span:last-child {
   color: var(--ink);
   font-size: 0.9rem;
+}
+.customer-exterior-schedule-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: rgba(28,36,52,0.06);
+}
+.customer-exterior-schedule-toggle label {
+  position: relative;
+  cursor: pointer;
+}
+.customer-exterior-schedule-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.customer-exterior-schedule-toggle span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 42px;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-align: center;
+}
+.customer-exterior-schedule-toggle input:checked + span {
+  background: var(--charcoal);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.customer-exterior-bundle-message,
+.customer-exterior-bundle-note {
+  max-width: none;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: rgba(29,139,81,0.08);
+  color: var(--success);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 .customer-exterior-service-list {
   display: grid;
@@ -1710,8 +1793,9 @@ section { padding: var(--section-py) 0; }
   transition: all 0.2s var(--ease);
 }
 .customer-exterior-plan-card input:checked + span {
-  border-color: var(--charcoal);
-  box-shadow: inset 0 0 0 1px var(--charcoal);
+  border-color: rgba(184,134,11,0.48);
+  background: rgba(184,134,11,0.07);
+  box-shadow: inset 0 0 0 1px rgba(184,134,11,0.22);
 }
 .customer-exterior-plan-card strong,
 .customer-exterior-plan-card small {
@@ -1738,13 +1822,15 @@ section { padding: var(--section-py) 0; }
   display: block;
 }
 .customer-exterior-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 0.65rem;
+}
+.customer-exterior-actions .btn {
+  width: 100%;
 }
 .customer-exterior-summary {
   position: sticky;
-  top: calc(var(--nav-h) + 1rem);
+  top: 1rem;
   grid-column: 2;
 }
 .customer-exterior-summary-body,
@@ -1775,8 +1861,8 @@ section { padding: var(--section-py) 0; }
 .customer-exterior-total strong {
   display: block;
   margin-top: 0.2rem;
-  font-family: var(--font-display);
-  font-size: 2.2rem;
+  font-family: var(--font-body);
+  font-size: 2rem;
   line-height: 1;
 }
 .customer-exterior-summary-row {
@@ -1795,6 +1881,12 @@ section { padding: var(--section-py) 0; }
 .customer-exterior-summary-row del {
   color: var(--ink-faint);
   margin-right: 0.35rem;
+}
+.customer-exterior-summary-row > span:last-child {
+  text-align: right;
+}
+.customer-exterior-summary-row > span:last-child strong {
+  display: inline-block;
 }
 .customer-exterior-monthly {
   padding: 0.9rem;
@@ -1867,26 +1959,22 @@ section { padding: var(--section-py) 0; }
 
 @media (min-width: 1180px) {
   .customer-exterior-layout {
-    grid-template-columns: minmax(18rem, 0.74fr) minmax(32rem, 1.16fr) minmax(18rem, 0.64fr);
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 21rem);
+    gap: 1.2rem;
   }
   .customer-exterior-copy {
-    grid-column: 1;
+    grid-column: 1 / -1;
   }
   .customer-exterior-copy h1 {
-    font-size: clamp(3rem, 4.35vw, 4.45rem);
+    font-size: clamp(2rem, 3.5vw, 2.9rem);
   }
   .customer-exterior-form {
-    grid-column: 2;
-    grid-row: 1;
+    grid-column: 1;
+    grid-row: auto;
   }
   .customer-exterior-summary {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .customer-exterior-mini-grid,
-  .customer-exterior-plan-grid {
-    grid-template-columns: 1fr;
+    grid-column: 2;
+    grid-row: auto;
   }
 }
 
@@ -1903,6 +1991,8 @@ section { padding: var(--section-py) 0; }
   }
   .customer-exterior-copy {
     max-width: 44rem;
+    display: flex;
+    flex-direction: column;
   }
   .customer-exterior-summary {
     order: 3;
@@ -1911,7 +2001,7 @@ section { padding: var(--section-py) 0; }
 
 @media (max-width: 720px) {
   .customer-exterior-hero {
-    padding: 2.3rem 0 3.4rem;
+    padding: 1rem 0 3rem;
   }
   .customer-exterior-hero::before {
     inset: 0.8rem 0.5rem auto;
@@ -1921,11 +2011,12 @@ section { padding: var(--section-py) 0; }
     gap: 1rem;
   }
   .customer-exterior-copy h1 {
-    font-size: clamp(2.15rem, 13vw, 3.35rem);
+    font-size: clamp(2rem, 10vw, 2.7rem);
   }
   .customer-exterior-mini-grid,
   .customer-exterior-field-grid,
   .customer-exterior-plan-grid,
+  .customer-exterior-schedule-toggle,
   .customer-exterior-steps {
     grid-template-columns: 1fr;
   }

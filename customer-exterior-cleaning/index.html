@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/styles.css?v=20">
+<link rel="stylesheet" href="../css/styles.css?v=21">
 </head>
 
 <body class="page-customer-exterior">
@@ -56,11 +56,11 @@
       <div class="customer-exterior-copy reveal">
         <div class="tag"><span class="tag-dot"></span> Existing customers only</div>
         <h1>Customer Exterior Cleaning Quote</h1>
-        <p class="customer-exterior-lede">As an existing MAC Cleaning customer, you can get 25% off when you book annual gutter clearing and fascia/soffit cleaning together.</p>
+        <p class="customer-exterior-lede">As an existing MAC Cleaning customer, you can save 25% when you book gutter clearing and fascia/soffit cleaning together.</p>
         <div class="customer-exterior-highlight glass">
           <span class="customer-exterior-save">Save 25%</span>
-          <h2>Annual Gutter + Fascia Bundle</h2>
-          <p>Save 25% when you book gutter clearing and fascia/soffit cleaning together. A simple once-a-year clean to help keep gutters flowing and exterior plastics looking fresh.</p>
+          <h2>Customer-only exterior cleaning</h2>
+          <p>First clean paid upfront. Optional monthly plan available for future annual or 6-monthly cleans.</p>
         </div>
         <div class="customer-exterior-mini-grid">
           <div class="customer-exterior-mini-card">
@@ -69,7 +69,7 @@
           </div>
           <div class="customer-exterior-mini-card">
             <strong>Annual Exterior Care Plan</strong>
-            <span>After this clean, spread next year&apos;s annual gutter + fascia clean over 12 months.</span>
+            <span>After this clean, you can spread future scheduled gutter + fascia cleans monthly.</span>
           </div>
         </div>
       </div>
@@ -77,10 +77,10 @@
       <form class="customer-exterior-form glass reveal" id="customerExteriorForm" novalidate>
         <div class="customer-exterior-form-head">
           <div>
-            <span class="customer-exterior-step">Private customer quote</span>
+            <span class="customer-exterior-step">Existing customer offer</span>
             <h2>Choose your exterior clean</h2>
           </div>
-          <span class="customer-exterior-lock">No public signup flow</span>
+          <span class="customer-exterior-lock">First clean paid upfront</span>
         </div>
 
         <div class="customer-exterior-error" id="customerExteriorError" role="alert" hidden></div>
@@ -134,11 +134,18 @@
 
         <fieldset class="customer-exterior-section">
           <legend>Services</legend>
-          <button class="customer-exterior-bundle-card" type="button" id="bundlePreset">
-            <span class="customer-exterior-save">Recommended · save 25%</span>
-            <strong>Annual Gutter + Fascia Bundle</strong>
-            <span>Gutter clearing + fascia/soffit cleaning, both annual.</span>
-          </button>
+          <div class="customer-exterior-bundle-card is-active" id="bundlePreset">
+            <div class="customer-exterior-bundle-copy">
+              <span class="customer-exterior-save">Recommended · save 25%</span>
+              <strong>Annual Gutter + Fascia Bundle</strong>
+              <span id="bundleScheduleHint">Our recommended once-a-year exterior maintenance clean.</span>
+            </div>
+            <div class="customer-exterior-schedule-toggle" role="radiogroup" aria-label="Bundle schedule">
+              <label><input type="radio" name="bundle_schedule" value="annual" checked> <span>Annual</span></label>
+              <label><input type="radio" name="bundle_schedule" value="six_monthly"> <span>Every 6 months</span></label>
+            </div>
+            <p class="customer-exterior-bundle-message" id="bundleSavingsMessage">You&apos;re saving 25% with the customer bundle.</p>
+          </div>
 
           <div class="customer-exterior-service-list">
             <div class="customer-exterior-service-card" data-service-card="gutter">
@@ -152,6 +159,7 @@
               <select name="frequency_gutter" aria-label="Gutter clearing frequency">
                 <option value="single">One-off</option>
                 <option value="annual" selected>Annual</option>
+                <option value="six_monthly">Every 6 months</option>
               </select>
             </div>
 
@@ -166,6 +174,7 @@
               <select name="frequency_fascia" aria-label="Fascia and soffit cleaning frequency">
                 <option value="single">One-off</option>
                 <option value="annual" selected>Annual</option>
+                <option value="six_monthly">Every 6 months</option>
               </select>
             </div>
 
@@ -201,11 +210,11 @@
               <input type="radio" name="booking_option" value="annual_plan">
               <span>
                 <strong>Book this year&apos;s clean + join the Annual Exterior Care Plan</strong>
-                <small>Pay for this clean upfront, then spread next year&apos;s annual gutter + fascia clean over 12 monthly payments.</small>
+                <small>Pay for this clean upfront, then spread future gutter + fascia cleans across 12 monthly payments.</small>
               </span>
             </label>
           </div>
-          <p class="customer-exterior-plan-note" id="planEligibilityNote">First clean paid upfront. Monthly plan covers next year&apos;s annual gutter + fascia clean.</p>
+          <p class="customer-exterior-plan-note" id="planEligibilityNote">First clean paid upfront. Optional monthly plan covers future scheduled gutter + fascia cleans.</p>
         </fieldset>
 
         <label class="customer-exterior-notes">Notes <span>(optional)</span>
@@ -213,8 +222,8 @@
         </label>
 
         <div class="customer-exterior-actions">
-          <button class="btn btn-secondary" type="button" id="calculateExteriorQuote">Get my customer price</button>
-          <button class="btn btn-primary" type="submit" id="submitExteriorQuote">Request this exterior clean</button>
+          <button class="btn btn-primary" type="button" id="calculateExteriorQuote">Get my customer price</button>
+          <button class="btn btn-primary" type="submit" id="submitExteriorQuote" hidden>Request this exterior clean</button>
         </div>
       </form>
 
@@ -241,6 +250,6 @@
   </section>
 </main>
 
-<script src="../js/customer-exterior.js?v=1"></script>
+<script src="../js/customer-exterior.js?v=2"></script>
 </body>
 </html>
