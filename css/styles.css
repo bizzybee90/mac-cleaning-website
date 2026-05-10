@@ -1387,15 +1387,38 @@ section { padding: var(--section-py) 0; }
 
 /* Customer exterior cleaning campaign page */
 .page-customer-exterior {
+  --max-w: 1360px;
   background:
-    radial-gradient(circle at top left, rgba(184,134,11,0.13), transparent 32rem),
-    radial-gradient(circle at 90% 12%, rgba(28,36,52,0.08), transparent 28rem),
+    radial-gradient(circle at 12% 0%, rgba(184,134,11,0.15), transparent 34rem),
+    radial-gradient(circle at 88% 8%, rgba(28,36,52,0.10), transparent 30rem),
     linear-gradient(180deg, #fff8f0 0%, #ffffff 44%, #f7f5ef 100%);
 }
+.page-customer-exterior .reveal {
+  opacity: 1;
+  transform: none;
+}
 .customer-exterior-hero {
-  padding: 3.5rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 4vw, 4rem) 0 5rem;
+}
+.customer-exterior-hero::before {
+  content: '';
+  position: absolute;
+  inset: 1.5rem max(1rem, calc((100vw - var(--max-w)) / 2)) auto;
+  height: 18rem;
+  border-radius: 2rem;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.86), rgba(255,248,240,0.18)),
+    radial-gradient(circle at 18% 35%, rgba(184,134,11,0.18), transparent 18rem),
+    radial-gradient(circle at 86% 18%, rgba(28,36,52,0.10), transparent 18rem);
+  border: 1px solid rgba(255,255,255,0.78);
+  box-shadow: 0 24px 80px rgba(28,36,52,0.07);
+  pointer-events: none;
 }
 .customer-exterior-layout {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 1.35rem;
@@ -1422,6 +1445,8 @@ section { padding: var(--section-py) 0; }
   padding: 1.3rem;
   border-radius: var(--radius-lg);
   background: rgba(255,255,255,0.76);
+  border: 1px solid rgba(184,134,11,0.16);
+  box-shadow: 0 18px 50px rgba(28,36,52,0.06);
 }
 .customer-exterior-highlight h2 {
   font-size: 1.45rem;
@@ -1466,6 +1491,7 @@ section { padding: var(--section-py) 0; }
 .customer-exterior-form,
 .customer-exterior-summary {
   padding: clamp(1rem, 2.5vw, 1.5rem);
+  box-shadow: 0 20px 70px rgba(28,36,52,0.08), inset 0 1px 0 rgba(255,255,255,0.75);
 }
 .customer-exterior-form {
   display: flex;
@@ -1839,6 +1865,31 @@ section { padding: var(--section-py) 0; }
   font-size: 0.9rem;
 }
 
+@media (min-width: 1180px) {
+  .customer-exterior-layout {
+    grid-template-columns: minmax(18rem, 0.74fr) minmax(32rem, 1.16fr) minmax(18rem, 0.64fr);
+    gap: 1rem;
+  }
+  .customer-exterior-copy {
+    grid-column: 1;
+  }
+  .customer-exterior-copy h1 {
+    font-size: clamp(3rem, 4.35vw, 4.45rem);
+  }
+  .customer-exterior-form {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .customer-exterior-summary {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .customer-exterior-mini-grid,
+  .customer-exterior-plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 980px) {
   .customer-exterior-layout,
   .customer-exterior-explainer-grid {
@@ -1861,6 +1912,10 @@ section { padding: var(--section-py) 0; }
 @media (max-width: 720px) {
   .customer-exterior-hero {
     padding: 2.3rem 0 3.4rem;
+  }
+  .customer-exterior-hero::before {
+    inset: 0.8rem 0.5rem auto;
+    height: 14rem;
   }
   .customer-exterior-layout {
     gap: 1rem;
